@@ -21,10 +21,40 @@ def get_llm_response(question, df_info):
         return "result = df.groupby('region')['sales'].mean()"
     elif 'january' in question_lower or 'jan' in question_lower:
         return "result = df[df['date'].str.contains('2024-01')]['sales'].sum()"
+    elif 'february' in question_lower or 'feb' in question_lower:
+        return "result = df[df['date'].str.contains('2024-02')]['sales'].sum()"
+    elif 'march' in question_lower or 'mar' in question_lower:
+        return "result = df[df['date'].str.contains('2024-03')]['sales'].sum()"
+    elif 'april' in question_lower or 'apr' in question_lower:
+        return "result = df[df['date'].str.contains('2024-04')]['sales'].sum()"
+    elif 'may' in question_lower:
+        return "result = df[df['date'].str.contains('2024-05')]['sales'].sum()"
+    elif 'q1' in question_lower or 'quarter 1' in question_lower:
+        return "result = df[df['date'].str.contains('2024-0[1-3]')]['sales'].sum()"
+    elif 'q2' in question_lower or 'quarter 2' in question_lower:
+        return "result = df[df['date'].str.contains('2024-0[4-6]')]['sales'].sum()"
     elif 'customer' in question_lower and 'unique' in question_lower:
         return "result = df['customer_id'].nunique()"
+    elif 'laptop' in question_lower and 'north' in question_lower:
+        return "result = df[(df['product'] == 'Laptop') & (df['region'] == 'North')]['sales'].sum()"
     elif 'laptop' in question_lower:
         return "result = df[df['product'] == 'Laptop']['sales'].sum()"
+    elif 'monitor' in question_lower:
+        return "result = df[df['product'] == 'Monitor']['sales'].sum()"
+    elif 'mouse' in question_lower:
+        return "result = df[df['product'] == 'Mouse']['sales'].sum()"
+    elif 'keyboard' in question_lower:
+        return "result = df[df['product'] == 'Keyboard']['sales'].sum()"
+    elif 'north' in question_lower:
+        return "result = df[df['region'] == 'North']['sales'].sum()"
+    elif 'south' in question_lower:
+        return "result = df[df['region'] == 'South']['sales'].sum()"
+    elif 'east' in question_lower:
+        return "result = df[df['region'] == 'East']['sales'].sum()"
+    elif 'west' in question_lower:
+        return "result = df[df['region'] == 'West']['sales'].sum()"
+    elif 'count' in question_lower or 'how many' in question_lower:
+        return "result = len(df)"
     else:
         return "result = df.describe()"
 
@@ -82,7 +112,7 @@ def main():
     
     with tab2:
         st.subheader("🤖 Ask Questions About Your Data")
-        st.markdown("Try: *What were total sales?* | *Show top 5 products by sales* | *Average sales by region* | *Total sales in January*")
+        st.markdown("Try: *Total sales in Q1* | *Laptop sales in North* | *Sales in March* | *Top 5 products*")
         
         question = st.text_input("Enter your question:", placeholder="What were the total sales?")
         
@@ -110,6 +140,17 @@ def main():
     
     with tab3:
         st.subheader("Raw Dataset")
+        
+        col1, col2 = st.columns([3, 1])
+        with col2:
+            csv = df.to_csv(index=False).encode('utf-8')
+            st.download_button(
+                label="💾 Download CSV",
+                data=csv,
+                file_name="sales_data.csv",
+                mime="text/csv",
+            )
+        
         st.dataframe(df, use_container_width=True)
         
         st.markdown("**Dataset Statistics:**")
