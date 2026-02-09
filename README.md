@@ -156,7 +156,7 @@ MIT License - feel free to use this project for your portfolio
 
 ## 👤 Author
 
-Your Name - [Your GitHub](https://github.com/yourusername)
+Sakhi Patel - [GitHub](https://github.com/sakhi20)
 
 ---
 
