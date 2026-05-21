@@ -1,6 +1,6 @@
 # 📊 AI-Powered Sales Data Dashboard
 
-A professional data analytics dashboard built with Streamlit and OpenAI that allows users to analyze sales data using natural language queries.
+Ask your sales data questions in plain English. This dashboard connects OpenAI's GPT to a Pandas-backed sales dataset, letting you query, filter, and visualize without writing a single line of code.
 
 ## 🚀 Features
 
@@ -138,13 +138,17 @@ Try asking questions like:
 - The `.gitignore` file is configured to exclude sensitive files
 - For production, use environment variables or secret management services
 
-## 🎯 Key Highlights for Resume
+## 🔧 Technical Design Decisions
 
-- **Full-stack data application** with modern Python frameworks
-- **LLM integration** using OpenAI API for natural language processing
-- **Data visualization** with interactive Plotly charts
-- **Containerization** with Docker for deployment
-- **Production-ready** code with proper error handling and documentation
+- **Streamlit** chosen over Flask/FastAPI for rapid dashboard iteration; ideal for data-heavy interfaces without frontend boilerplate
+- **Docker + docker-compose** for environment reproducibility — the app runs identically locally and in cloud environments
+- **OpenAI function calling** (or chat completions with pandas context) to translate natural language → pandas query → result, keeping the LLM grounded in the actual data schema
+- **.env.example** pattern ensures API keys are never committed while making setup frictionless for new contributors
+
+## 📸 Screenshots
+
+<!-- Add screenshots of the dashboard here -->
+<!-- Recommended: Overview tab, AI Query tab showing a natural language question and its answer -->
 
 ## 🤝 Contributing
 
@@ -158,6 +162,3 @@ MIT License - feel free to use this project for your portfolio
 
 Sakhi Patel - [GitHub](https://github.com/sakhi20)
 
----
-
-**Note**: This project is designed as a portfolio piece demonstrating data engineering and AI integration skills.
